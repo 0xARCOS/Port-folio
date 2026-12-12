@@ -241,7 +241,16 @@ U.forEach(function(u, k){
   a.setAttribute("aria-label", "Entrar en la web de " + u.niche.toLowerCase() + ": " + u.plain);
   a.innerHTML =
     '<img class="hero" src="'+u.img+'" alt="" '+(k > 1 ? 'loading="lazy"' : '')+' decoding="async">' +
-    '';
+    '<div class="veil"></div><div class="wedge"></div>' +
+    '<div class="shape" aria-hidden="true">'+SHAPES[u.shape]+'</div>' +
+    '<div class="in">' +
+      '<div class="meta mono"><span class="num">U-'+pad(k+1)+'</span><span>'+u.sub+'</span></div>' +
+      '<div class="spacer"></div>' +
+      '<div class="niche mono">Universo · '+u.niche+'</div>' +
+      '<h2>'+u.name+'</h2>' +
+      '<p class="tag">'+u.tag+'</p>' +
+      '<span class="enter">Entrar en este universo'+ARROW+'</span>' +
+    '</div>';
   a.addEventListener("click", function(e){
     if (Math.round(pos) % N !== k){ e.preventDefault(); go(k); }
   });

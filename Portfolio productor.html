@@ -188,6 +188,25 @@
   @media (prefers-reduced-motion:reduce){
     .scroll-hint .arr,.eq i{animation:none}
   }
+  .seg button,.play{min-height:44px;min-width:44px} /* objetivo táctil mínimo */
+
+  /* ---------- Ordenador ancho: cada estación se abre a dos columnas
+     (titular y texto a la izquierda; foto, créditos, beats o equipo a la derecha) ---------- */
+  @media (min-width:1100px) and (min-aspect-ratio:5/4){
+    .station{width:min(78vw,1120px);height:min(72dvh,640px);display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:56px;align-content:center;align-items:start}
+    .station > *{grid-column:1}
+    .station > .photo,.station > .credits,.station > .beats,.station > .gear,.station > .contact-lines{grid-column:2;grid-row:1 / span 6;margin-top:0;align-self:center}
+    .station > .photo{height:min(52dvh,460px)}
+    .station > .steps,.station > .ab,.station > .tags,.station > .stats,.station > .note{grid-column:1}
+    .station > .photo ~ .gear{grid-column:1;grid-row:auto;align-self:start} /* con foto, el equipo va bajo el texto */
+    h1{font-size:clamp(5rem,6.4vw,7.4rem)} h2{font-size:clamp(3.8rem,5vw,5.6rem)}
+    .lead{font-size:1.1rem}
+    .station::before{inset:-60px -70px}
+    /* en pantalla ancha las caras vecinas asomaban giradas por los bordes: se funden con el fondo */
+    .vignette{background:linear-gradient(90deg,rgba(5,7,12,.92) 0%,rgba(5,7,12,0) 22%,rgba(5,7,12,0) 78%,rgba(5,7,12,.92) 100%),
+      radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%)}
+  }
 </style>
 </head>
 <body>
@@ -343,8 +362,7 @@
 
 <div class="spacer" aria-hidden="true"></div>
 
-<noscript><style>.stage{position:static}.world{transform:none!important}.station{position:static;transform:none!important;margin:40px auto}.spacer{display:none}.dock,.topbar{display:none}  .seg button,.play{min-height:44px;min-width:44px} /* objetivo táctil mínimo */
-</style></noscript>
+<noscript><style>.stage{position:static}.world{transform:none!important}.station{position:static;transform:none!important;margin:40px auto}.spacer{display:none}.dock,.topbar{display:none}</style></noscript>
 
 <script>
 (function(){
@@ -363,8 +381,10 @@
         rot:reduced?0:+el.dataset.rot};}),
       unit=window.innerHeight/100, target=0, current=0, nearest=-1;
 
+  function isWide(){return window.innerWidth>=1100&&window.innerWidth/window.innerHeight>=1.25;}
   function layout(){
-    unit=window.innerHeight/100;
+    /* en ordenador las estaciones son el doble de anchas: el triángulo se abre en proporción */
+    unit=window.innerHeight/100*(isWide()?1.6:1);
     tri.style.width=(182*unit)+'px'; tri.style.height=(157.5*unit)+'px';
     tri.style.transform='translate(-50%,-50%) translateY('+(-26.25*unit)+'px)';
     S.forEach(function(s){
@@ -388,7 +408,7 @@
     world.style.transform='rotate('+(-r)+'deg) translate('+(-cx*unit)+'px,'+(-cy*unit)+'px)';
     S.forEach(function(s,j){
       var d=Math.abs(t-j);
-      s.el.style.opacity=d<1?1:Math.max(.07,1.15-d*.55);
+      s.el.style.opacity=isWide()?(d<.5?1:Math.max(0,1-(d-.5)*1.7)):(d<1?1:Math.max(.07,1.15-d*.55));
       s.el.style.pointerEvents=d<0.4?'auto':'none';
     });
     miniDot.setAttribute('cx',x); miniDot.setAttribute('cy',y);

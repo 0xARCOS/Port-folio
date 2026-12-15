@@ -231,6 +231,19 @@
   body.flat .btn { font-size: 17px; padding: 20px; }
   body.flat .line > span { transform: none; }
   #hudHint{display:none} /* la portada ya dice «Desliza y salta de punta en punta» */
+
+  /* ---------- Ordenador: la tarjeta se apaisa (foto a toda altura | texto y carta) ---------- */
+  body.wide .panel{width:1400px;height:760px;padding:60px 64px 56px 728px}
+  body.wide .panel.active{z-index:2}
+  body.wide .panel .photo{position:absolute;left:64px;top:60px;bottom:56px;width:600px;height:auto;margin:0}
+  body.wide .panel .photo img{height:106%}
+  body.wide .panel .tip{margin-bottom:24px}
+  body.wide h1{font-size:112px} body.wide h2{font-size:100px}
+  body.wide .role{margin-top:18px}
+  body.wide .lede{margin-top:26px;font-size:28px}
+  body.wide .dishes{margin-top:auto}
+  body.wide .dishes li{font-size:25px;padding:13px 0}
+  body.wide .hint{margin-top:auto}
 </style>
 </head>
 <body>
@@ -434,7 +447,11 @@
     var cx = lerp(verts[seg].x, verts[seg + 1].x, u) * pull;
     var cy = lerp(verts[seg].y, verts[seg + 1].y, u) * pull;
 
-    var fit = Math.min(vw * 0.94 / 640, (vh - 72) * 0.94 / 1240); /* hueco inferior para el botón de catálogo */
+    /* ordenador apaisado: tarjeta de 1400×760 a dos columnas; móvil: la vertical de 640×1240 */
+    var wide = vw >= 1100 && vw / vh >= 1.25;
+    if (wide !== document.body.classList.contains('wide')) document.body.classList.toggle('wide', wide);
+    var fit = wide ? Math.min(vw * 0.9 / 1400, (vh - 72) * 0.92 / 760)
+                   : Math.min(vw * 0.94 / 640, (vh - 72) * 0.94 / 1240); /* hueco inferior para el botón de catálogo */
     var scale = fit * (1 - 0.56 * Math.pow(arc, 1.15));   /* pull back inside */
     var rot = -(seg + u) * 72;                            /* turn to the next tip */
     var tilt = 9 * arc;                                   /* 3D tumble mid-jump */

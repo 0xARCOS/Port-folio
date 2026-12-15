@@ -212,6 +212,22 @@
     .hint .arrow{animation:none}
     .photo img.main-img{transition:none}
   }
+
+  /* ---------- Ordenador: la tarjeta se apaisa (foto a un lado, texto al otro, alternando como data-align) ---------- */
+  @media (min-width:1100px) and (min-aspect-ratio:5/4){
+    .rect{width:min(76vw,1060px);height:min(600px,calc(100dvh - 200px));min-height:440px;top:50%}
+    .rect-shadow{width:min(64vw,880px);top:calc(50% + min(300px, (100dvh - 200px)/2) + 10px)}
+    .panel{flex-direction:row}
+    .panel[data-align="right"]{flex-direction:row-reverse}
+    .photo{flex:0 0 56%}
+    .panel-body{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding:2.4rem 2.6rem}
+    .title{font-size:clamp(3.6rem,4.6vw,5rem)}
+    .desc{font-size:1.06rem;max-width:38ch}
+    .kicker,.meta{font-size:.75rem}
+    .thumbs{margin-top:1.2rem}
+    .thumb{height:78px;max-width:140px}
+    .bg-word{font-size:24vh}
+  }
 </style>
 <noscript>
 <style>
@@ -222,6 +238,7 @@
   .rect{position:static;transform:none;width:min(92vw,500px);height:auto;margin:0 auto;clip-path:none}
   .panel{position:static;opacity:1;visibility:visible;pointer-events:auto;margin-bottom:2rem}
   .photo{height:52vh;flex:none}
+
 </style>
 </noscript>
 </head>

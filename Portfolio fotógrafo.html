@@ -227,6 +227,23 @@
     transform:none;margin:14dvh auto;padding:0 1rem}
   .static .hud{position:fixed}
   .static .minimap,.static .next-btn{display:none}
+  .next-btn{min-height:44px} /* objetivo táctil mínimo */
+
+  /* ---------- Ordenador: cada panel crece con la pantalla manteniendo su composición ---------- */
+  @media (min-width:1100px) and (min-aspect-ratio:5/4){
+    .panel{width:min(48vw,820px)}
+    .panel h2{font-size:clamp(3.4rem,4.6vw,5.6rem)}
+    .panel .lede{font-size:1.08rem;max-width:44ch}
+    .panel .kicker{font-size:.75rem}
+    .cap{font-size:.75rem}
+    .p-retrato .duo,.p-calle .duo{height:min(46dvh,520px)}
+    .p-editorial .duo{height:min(46dvh,520px)}
+    .p-territorio .wide{height:min(30dvh,330px)}
+    .p-territorio .small{height:min(22dvh,240px)}
+    .p-estudio .ph{height:min(30dvh,320px)}
+    .p-estudio .rates div{font-size:1.02rem}
+    .p-contacto h2{font-size:clamp(3.6rem,5.4vw,6rem)}
+  }
 </style>
 <noscript><style>
   .track{height:auto}.stage{position:relative;height:auto;overflow:visible}
@@ -234,7 +251,6 @@
   .tri-lines,.edge-word,.vertex-dot,.vignette,.minimap,.next-btn{display:none}
   .panel{position:relative;visibility:visible;opacity:1;margin:14dvh auto;padding:0 1rem}
   .hud{position:fixed}
-  .next-btn{min-height:44px} /* objetivo táctil mínimo */
 </style></noscript>
 </head>
 <body>

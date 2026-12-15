@@ -4,24 +4,34 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="segfault.studio — catálogo de webs a medida. Ocho universos: actor, danza, cocina, fotografía, ilustración, música, tatuaje y moda. Elige el tuyo." />
-<meta property="og:title" content="segfault.studio — Multiverso de webs" />
-<meta property="og:description" content="Ocho webs, ocho universos. Elige el tuyo." />
-<meta property="og:image" content="menu/tatuador.webp" />
-<link rel="icon" href="data:," />
-<title>segfault.studio — Multiverso de webs</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#0a0908" />
+<meta name="description" content="Catálogo de webs a medida de segfault.studio: ocho webs de muestra para tatuaje, cocina, fotografía, moda, ilustración, música, danza y agencias. Elige la tuya." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="segfault.studio" />
+<meta property="og:title" content="segfault.studio — Webs a medida para tu negocio" />
+<meta property="og:description" content="Catálogo de webs a medida de segfault.studio: ocho webs de muestra para tatuaje, cocina, fotografía, moda, ilustración, música, danza y agencias. Elige la tuya." />
+<meta property="og:url" content="https://0xarcos.github.io/Port-folio/" />
+<meta property="og:image" content="https://0xarcos.github.io/Port-folio/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<title>segfault.studio — Webs a medida para tu negocio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Marcellus&display=swap" rel="stylesheet" />
-<link rel="preload" as="image" href="menu/actor.webp" />
-<link rel="preload" as="image" href="menu/bg-actor.webp" />
+<link rel="preload" as="image" href="menu/tatuador.webp" />
+<link rel="preload" as="image" href="menu/bg-tatuador.webp" />
 <style>
   :root{
     --bg:#0a0908; --ink:#f3eee3; --accent:#f5b301;
     --mono:"IBM Plex Mono",ui-monospace,monospace;
     --bp:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
     --fw:min(76vw, 400px);
-    --fh:min(calc(100dvh - 110px - var(--bp)), 680px);
+    --fh:min(calc(100dvh - 168px - var(--bp)), 660px);
     --r:calc(var(--fw) * 1.2071);          /* apotema del octógono: w / (2·tan 22.5°) */
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -59,7 +69,7 @@
 
   /* ---------- El prisma octogonal ---------- */
   .prism-wrap{
-    position:absolute;left:50%;top:calc(50% - var(--bp) / 2);
+    position:absolute;left:50%;top:calc(50% + 4px - var(--bp) / 2);
     width:var(--fw);height:var(--fh);translate:-50% -50%;
     transform-style:preserve-3d;
   }
@@ -159,6 +169,27 @@
   .index li i{width:10px;height:10px;background:var(--c);display:block}
   .index .foot{margin-top:auto;padding-top:22px;font-size:10.5px;opacity:.6}
 
+  /* ---------- Capa de landing: marca, petición y progreso (chips oscuros: se leen sobre cualquier universo) ---------- */
+  .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;
+    background:rgba(10,9,8,.74);color:#f3eee3;border:1px solid rgba(243,238,227,.18);font-family:var(--mono);font-size:12px;letter-spacing:.02em}
+  .hud-top{position:fixed;z-index:20;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:max(10px, env(safe-area-inset-top)) 12px 0}
+  .brand svg{width:22px;height:22px;flex:none}
+  .brand b{font-weight:500}
+  .ask{font-family:"Archivo",system-ui,sans-serif;font-size:13px;font-weight:700;letter-spacing:0;background:#f3eee3;color:#0a0908;border-color:#f3eee3;cursor:pointer}
+  .hud-bot{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;justify-items:center;
+    padding:0 12px calc(12px + var(--bp))}
+  .hud-bot > *{grid-area:1/1}   /* la pista y los puntos comparten hueco: primero la pista, tras deslizar los puntos */
+  .dots{transition:opacity .4s}
+  .hud-bot:not(.swiped) .dots{opacity:0;pointer-events:none}
+  .dots{display:flex;gap:0;padding:0 6px}
+  .dots button{width:26px;min-height:44px;display:grid;place-items:center;padding:0}
+  .dots i{display:block;width:7px;height:7px;border-radius:50%;background:rgba(243,238,227,.35);transition:transform .25s,background .25s}
+  .dots button[aria-current="true"] i{background:#f3eee3;transform:scale(1.45)}
+  .hint{font-size:11px;letter-spacing:.12em;text-transform:uppercase;transition:opacity .4s}
+  .hint svg{width:16px;height:12px}
+  .hint.gone{opacity:0;pointer-events:none}
+
   /* ---------- Movimiento reducido: sin giros, solo cortes ---------- */
   @media (prefers-reduced-motion: reduce){
     .grain,.cue svg{animation:none}
@@ -170,6 +201,11 @@
 
 <div class="track" id="track" aria-hidden="true"></div>
 
+<header class="hud-top">
+  <span class="chip brand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ece5d8"/><circle cx="32" cy="32" r="26.5" fill="none" stroke="#c8211b" stroke-width="7"/><path d="M41 20H24v24h17M24 32h13" fill="none" stroke="#0c0b0a" stroke-width="5.2" transform="matrix(-1 0 0 1 65 0)"/><path d="M19 47 45 17" stroke="#0c0b0a" stroke-width="4.6" stroke-linecap="round"/></svg><b>segfault.studio</b></span>
+  <button type="button" class="chip ask" id="ask">Pedir la mía</button>
+</header>
+
 <main class="stage" id="stage">
   <div class="rift" aria-hidden="true">
     <div class="world" id="wA"><img alt="" /></div>
@@ -178,42 +214,51 @@
   </div>
   <div class="grain" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
-  <h1 class="mono" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">segfault.studio — ocho webs, ocho universos</h1>
+  <h1 class="mono" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">segfault.studio — webs a medida para tu negocio: ocho webs de muestra</h1>
   <div class="prism-wrap"><div class="prism" id="prism"></div></div>
 </main>
 
+<div class="hud-bot">
+  <span class="chip hint" id="hint" aria-hidden="true">Desliza · 8 webs de muestra <svg viewBox="0 0 16 12"><path d="M8 0v10M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+  <nav class="chip dots" id="dots" aria-label="Webs del catálogo"></nav>
+</div>
+
 <noscript>
-  <style>.stage,.track{display:none}.nojs{display:grid;gap:12px;padding:16px}.nojs a{display:block}.nojs img{width:100%;display:block}</style>
-  <div class="nojs"><a href="Portfolio%20actor.html"><img src="menu/actor.webp" alt="Agencia de artistas"></a><a href="Portfolio%20bailar%C3%ADn.html"><img src="menu/bailarin.webp" alt="Danza"></a><a href="Portfolio%20chef%20pent%C3%A1gono.html"><img src="menu/chef.webp" alt="Cocina"></a><a href="Portfolio%20fot%C3%B3grafo.html"><img src="menu/fotografo.webp" alt="Fotografía"></a><a href="Portfolio%20ilustrador%20pent%C3%A1gono.html"><img src="menu/ilustrador.webp" alt="Ilustración"></a><a href="Portfolio%20productor.html"><img src="menu/productor.webp" alt="Música"></a><a href="Portfolio%20tatuador.html"><img src="menu/tatuador.webp" alt="Tatuaje"></a><a href="Tienda%20de%20ropa.html"><img src="menu/tienda.webp" alt="Moda"></a></div>
+  <style>.stage,.track,.hud-top,.hud-bot{display:none}.nojs{display:grid;gap:12px;padding:16px}.nojs a{display:block}.nojs img{width:100%;display:block}</style>
+  <div class="nojs"><a href="Portfolio%20tatuador.html"><img src="menu/tatuador.webp" alt="Tatuaje"></a><a href="Portfolio%20chef%20pent%C3%A1gono.html"><img src="menu/chef.webp" alt="Cocina"></a><a href="Portfolio%20fot%C3%B3grafo.html"><img src="menu/fotografo.webp" alt="Fotografía"></a><a href="Tienda%20de%20ropa.html"><img src="menu/tienda.webp" alt="Moda"></a><a href="Portfolio%20ilustrador%20pent%C3%A1gono.html"><img src="menu/ilustrador.webp" alt="Ilustración"></a><a href="Portfolio%20productor.html"><img src="menu/productor.webp" alt="Música"></a><a href="Portfolio%20bailar%C3%ADn.html"><img src="menu/bailarin.webp" alt="Danza"></a><a href="Portfolio%20actor.html"><img src="menu/actor.webp" alt="Agencia de artistas"></a></div>
 </noscript>
 
+<script src="catalogo.js"></script>
 <script>
 /* Los ocho universos. Cada uno conserva su color, su letra y su figura. */
+var DARK = matchMedia("(prefers-color-scheme: dark)").matches;
+/* Las ocho webs, de la más impactante a la más nicho: la primera tarjeta es la primera impresión.
+   Las que cambian con el modo claro/oscuro del móvil (danza, ilustración, moda) se pintan aquí igual que se verán al entrar. */
 var U = [
-  {file:"Portfolio actor.html", img:"menu/actor.webp", niche:"Agencia", sub:"Agencia de artistas", name:'Escena<span class="outline">5 artistas</span>', plain:"Escena · Agencia de artistas",
-   tag:"Una web para cinco artistas: actor, danza, foto, música y tinta. El prisma vuelca y cambia de piel.", font:"f-anton", shape:"tri",
-   bg:"#0a0908", ink:"#f3eee3", acc:"#f5b301", cta:"#14110c"},
-  {file:"Portfolio bailarín.html", img:"menu/bailarin.webp", niche:"Danza", sub:"Bailarín contemporáneo", name:'Darío<br>Vela', plain:"Darío Vela",
-   tag:"Un mundo triangular que se recorre de vértice en vértice, con telón final.", font:"f-ital", shape:"tri",
-   bg:"#08080a", ink:"#f2ede6", acc:"#ff4a26", cta:"#08080a"},
-  {file:"Portfolio chef pentágono.html", img:"menu/chef.webp", niche:"Cocina", sub:"Chef", name:'Adrián<br>Soler', plain:"Adrián Soler",
-   tag:"Dentro del prisma: cinco paredes, cinco fuegos que respiran.", font:"f-marc", shape:"pent",
-   bg:"#171310", ink:"#f2ead9", acc:"#d8a24a", cta:"#171310"},
-  {file:"Portfolio fotógrafo.html", img:"menu/fotografo.webp", niche:"Fotografía", sub:"Retrato y editorial", name:'Lucía<br>Ferrer', plain:"Lucía Ferrer",
-   tag:"Retrato, editorial, territorio, calle y estudio sobre un triángulo que gira.", font:"f-wide", shape:"tri",
-   bg:"#0c0b0a", ink:"#ede6da", acc:"#e10600", cta:"#ede6da"},
-  {file:"Portfolio ilustrador pentágono.html", img:"menu/ilustrador.webp", niche:"Ilustración", sub:"Editorial y álbum", name:'Nora<br>Quintana', plain:"Nora Quintana",
-   tag:"Gouache, papel y un túnel pentagonal de color.", font:"f-bric", shape:"pent", light:true,
-   bg:"#f2efe6", ink:"#1d1a16", acc:"#d9481f", cta:"#f2efe6"},
-  {file:"Portfolio productor.html", img:"menu/productor.webp", niche:"Música", sub:"Productora musical", name:'Mara<span class="outline">Vélez</span>', plain:"Mara Vélez",
-   tag:"La pantalla es un rectángulo que vuelca. Y los beats suenan en el navegador.", font:"f-anton", shape:"rect",
-   bg:"#05070c", ink:"#f2ede4", acc:"#ffb02e", cta:"#05070c", acc2:"#59d7ff"},
-  {file:"Portfolio tatuador.html", img:"menu/tatuador.webp", niche:"Tatuaje", sub:"Vértice · Madrid", name:'Nico<span class="outline">Valdés</span>', plain:"Nico Valdés",
-   tag:"Blackwork, línea fina y color. La página es el triángulo; el scroll lo gira.", font:"f-anton", shape:"tri",
+  {file:"Portfolio tatuador.html", img:"menu/tatuador.webp", niche:"Tatuaje", sub:"Estudio en Madrid", name:'Nico<span class="outline">Valdés</span>', plain:"Nico Valdés, tatuador",
+   tag:"Estilos con precio orientativo, galería por trabajo y reserva directa.", font:"f-anton", shape:"tri",
    bg:"#0c0b0a", ink:"#ece5d8", acc:"#ff4a3d", cta:"#0c0b0a"},
-  {file:"Tienda de ropa.html", img:"menu/tienda.webp", niche:"Moda", sub:"Tienda · Alcobendas", name:'TELAR', plain:"TELAR",
-   tag:"Foto a sangre, cantos rectos y un muro denim con energía de calle.", font:"f-telar", shape:"rect", light:true,
-   bg:"#ffffff", ink:"#0d0d0d", acc:"#2237d8", cta:"#ffffff", acc2:"#ffdf00"}
+  {file:"Portfolio chef pentágono.html", img:"menu/chef.webp", niche:"Cocina", sub:"Chef · restaurante", name:'Adrián<br>Soler', plain:"Adrián Soler, chef",
+   tag:"Carta por temporada, una historia en cada plato y reserva de mesa en un toque.", font:"f-marc", shape:"pent",
+   bg:"#171310", ink:"#f2ead9", acc:"#d8a24a", cta:"#171310"},
+  {file:"Portfolio fotógrafo.html", img:"menu/fotografo.webp", niche:"Fotografía", sub:"Retrato y editorial", name:'Lucía<br>Ferrer', plain:"Lucía Ferrer, fotógrafa",
+   tag:"Series por tipo de encargo y tarifas claras para pedir sesión.", font:"f-wide", shape:"tri",
+   bg:"#0c0b0a", ink:"#ede6da", acc:"#e10600", cta:"#ede6da"},
+  {file:"Tienda de ropa.html", img:"menu/tienda.webp", niche:"Moda", sub:"Tienda de barrio", name:'TELAR', plain:"Telar, tienda de ropa",
+   tag:"Secciones de la tienda, precios desde, arreglos y cómo llegar.", font:"f-telar", shape:"rect", light:!DARK,
+   bg:DARK?"#0c0c0c":"#ffffff", ink:DARK?"#f4f4f2":"#0d0d0d", acc:"#2237d8", cta:"#ffffff"},
+  {file:"Portfolio ilustrador pentágono.html", img:"menu/ilustrador.webp", niche:"Ilustración", sub:"Editorial y álbum", name:'Nora<br>Quintana', plain:"Nora Quintana, ilustradora",
+   tag:"Editorial, álbum y murales, con piezas que el visitante puede tocar.", font:"f-bric", shape:"pent", light:!DARK,
+   bg:DARK?"#201a16":"#f2efe6", ink:DARK?"#f5efe2":"#1d1a16", acc:"#d9481f", cta:DARK?"#201a16":"#f2efe6"},
+  {file:"Portfolio productor.html", img:"menu/productor.webp", niche:"Música", sub:"Productora musical", name:'Mara<span class="outline">Vélez</span>', plain:"Mara Vélez, productora musical",
+   tag:"Beats con escucha previa, créditos y tarifas de mezcla y estudio.", font:"f-anton", shape:"rect",
+   bg:"#05070c", ink:"#f2ede4", acc:"#ffb02e", cta:"#05070c"},
+  {file:"Portfolio bailarín.html", img:"menu/bailarin.webp", niche:"Danza", sub:"Bailarín contemporáneo", name:'Darío<br>Vela', plain:"Darío Vela, bailarín",
+   tag:"Obras, técnica y trayectoria contadas como una función.", font:"f-ital", shape:"tri", light:!DARK,
+   bg:DARK?"#08080a":"#ece7dd", ink:DARK?"#f2ede6":"#141310", acc:DARK?"#ff4a26":"#e63a17", cta:DARK?"#08080a":"#ece7dd"},
+  {file:"Portfolio actor.html", img:"menu/actor.webp", niche:"Agencia", sub:"Agencia de artistas", name:'Escena<span class="outline">5 artistas</span>', plain:"Escena, agencia de artistas",
+   tag:"Cinco artistas en una sola web, cada uno con su color y su portfolio.", font:"f-anton", shape:"tri",
+   bg:"#0a0908", ink:"#f3eee3", acc:"#f5b301", cta:"#14110c"}
 ];
 var N = U.length, STEP = 360 / N;
 var SHAPES = {
@@ -234,18 +279,18 @@ U.forEach(function(u, k){
   a.className = "face " + u.font + (u.light ? " light" : "");
   a.href = href(u.file);
   a.style.cssText = "--fbg:"+u.bg+";--fink:"+u.ink+";--facc:"+u.acc+";--fcta:"+u.cta;
-  a.setAttribute("aria-label", "Entrar en la web de " + u.niche.toLowerCase() + ": " + u.plain);
+  a.setAttribute("aria-label", "Ver la web de muestra: " + u.plain);
   a.innerHTML =
     '<img class="hero" src="'+u.img+'" alt="" '+(k > 1 ? 'loading="lazy"' : '')+' decoding="async">' +
     '<div class="veil"></div><div class="wedge"></div>' +
     '<div class="shape" aria-hidden="true">'+SHAPES[u.shape]+'</div>' +
     '<div class="in">' +
-      '<div class="meta mono"><span class="num">U-'+pad(k+1)+'</span><span>'+u.sub+'</span></div>' +
+      '<div class="meta mono"><span class="num">'+pad(k+1)+' / '+pad(N)+'</span><span>'+u.sub+'</span></div>' +
       '<div class="spacer"></div>' +
-      '<div class="niche mono">Universo · '+u.niche+'</div>' +
+      '<div class="niche mono">'+u.niche+'</div>' +
       '<h2>'+u.name+'</h2>' +
       '<p class="tag">'+u.tag+'</p>' +
-      '<span class="enter">Entrar en este universo'+ARROW+'</span>' +
+      '<span class="enter">Ver la web'+ARROW+'</span>' +
     '</div>';
   a.addEventListener("click", function(e){
     if (Math.round(pos) % N !== k){ e.preventDefault(); go(k); }
@@ -311,6 +356,7 @@ function render(){
   seam.style.color = mix(A.acc, B.acc, e);
 
 
+  if (typeof hud === "function") hud();
   if (pos !== target) requestAnimationFrame(render); else ticking = false;
 }
 function kick(){ readScroll(); if (!ticking){ ticking = true; requestAnimationFrame(render); } }
@@ -334,7 +380,32 @@ addEventListener("touchend", function(e){
   sx = null;
 }, {passive:true});
 
-readScroll(); pos = target; ticking = true; render();
+/* ---------- capa de landing ---------- */
+var dotsEl = document.getElementById("dots"), hint = document.getElementById("hint"), dots = [];
+U.forEach(function(u, k){
+  var d = document.createElement("button");
+  d.type = "button"; d.setAttribute("aria-label", (k + 1) + " de " + N + ": " + u.plain);
+  d.innerHTML = "<i></i>";
+  d.addEventListener("click", function(){ go(k); });
+  dotsEl.appendChild(d); dots.push(d);
+});
+var cur0 = -1;
+function hud(){
+  if (!dots || !dots.length) return;
+  var c = Math.round(pos);
+  if (c === cur0) return; cur0 = c;
+  dots.forEach(function(d, k){ d.setAttribute("aria-current", k === c ? "true" : "false"); });
+}
+var seen = false; try { seen = sessionStorage.getItem("sf-swiped") === "1"; } catch(e) {}
+var bot = document.querySelector(".hud-bot");
+function swiped(){ hint.classList.add("gone"); bot.classList.add("swiped"); }
+if (seen) swiped();
+addEventListener("scroll", function(){
+  if (!seen && scrollY > 40){ seen = true; swiped(); try { sessionStorage.setItem("sf-swiped", "1"); } catch(e) {} }
+}, {passive:true});
+document.getElementById("ask").addEventListener("click", function(){ if (window.sfContact) window.sfContact(); });
+
+readScroll(); pos = target; ticking = true; render(); hud();
 </script>
 </body>
 </html>

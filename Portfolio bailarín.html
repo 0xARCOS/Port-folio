@@ -4,7 +4,20 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="theme-color" content="#efe9df" />
+<meta name="description" content="Web de muestra para un bailarín contemporáneo: obras, técnica, trayectoria y contacto. Catálogo de segfault.studio." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="segfault.studio" />
+<meta property="og:title" content="Darío Vela — Bailarín contemporáneo" />
+<meta property="og:description" content="Web de muestra para un bailarín contemporáneo: obras, técnica, trayectoria y contacto. Catálogo de segfault.studio." />
+<meta property="og:url" content="https://0xarcos.github.io/Port-folio/Portfolio%20bailar%C3%ADn.html" />
+<meta property="og:image" content="https://0xarcos.github.io/Port-folio/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <title>Darío Vela — Bailarín contemporáneo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -75,7 +88,7 @@
   .lede{font-size:1.02rem; line-height:1.5; color:var(--muted); margin:.9rem 0 0; max-width:34ch}
 
   /* reveals línea a línea */
-  .line{display:block; overflow:hidden}
+  .line{display:block; overflow:hidden; padding-top:.16em; margin-top:-.16em} /* deja sitio a las tildes (TÉCNICA, DARÍO) */
   .line>span{display:block; transform:translateY(112%); transition:transform .9s cubic-bezier(.19,1,.22,1)}
   .panel.active .line>span{transform:translateY(0)}
   .line:nth-child(2)>span{transition-delay:.09s}
@@ -93,9 +106,9 @@
   }
 
   /* ---------- hero (vértice superior) ---------- */
-  .hero-photo{height:min(54dvh, 560px); clip-path:polygon(36% 0, 64% 0, 100% 100%, 0 100%)}
+  .hero-photo{height:min(48dvh, 560px); clip-path:polygon(36% 0, 64% 0, 100% 100%, 0 100%)}
   .hero-photo img{object-position:50% 12%; transform-origin:50% 18%}
-  .hero-text{text-align:center; margin-top:-1.5dvh; position:relative; z-index:2; padding:0 1rem}
+  .hero-text{text-align:center; margin-top:.7rem; position:relative; z-index:2; padding:0 1rem} /* el antetítulo ya no se monta sobre la foto */
   .hero-text h1{font-size:clamp(3.4rem, 17vw, 8.5rem); font-weight:900}
   .hero-text h1 .line:last-child{color:var(--accent)}
   .hero-sub{margin:.8rem auto 0; max-width:30ch; color:var(--muted); font-size:1rem; line-height:1.5}

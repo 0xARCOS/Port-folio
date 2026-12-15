@@ -11,25 +11,28 @@
     ig: "silver.screen.vibes"
   };
 
-  /* Posición del botón por web: top|bottom, left|center|right y desplazamiento extra en px.
-     Elegidas mirando cada HUD a 390 px de ancho. snap = nº de paradas equidistantes. */
+  /* El botón va abajo y centrado (salvo donde no cabe: top = px bajo la cabecera). reserve = px que la web deja libres
+     abajo (sus HUD respetan --bottom-padding), así el botón nunca pisa nada.
+     snap = nº de paradas equidistantes en las que encaja el scroll en móvil. */
   var PAGES = {
-    "Portfolio actor.html":               { name: "agencia de artistas", v: "bottom", h: "center", dy: 0, reserve: 58 },
-    "Portfolio bailarín.html":            { name: "bailarín",            v: "bottom", h: "right",  dy: 0 },
-    "Portfolio chef pentágono.html":      { name: "chef",                v: "bottom", h: "left",   dy: 0 },
-    "Portfolio fotógrafo.html":           { name: "fotógrafa",           v: "top",    h: "center", dy: 52, snap: 7 },
-    "Portfolio ilustrador pentágono.html":{ name: "ilustradora",         v: "top",    h: "right",  dy: 0, dx: 56 },
-    "Portfolio productor.html":           { name: "productora musical",  v: "top",    h: "right",  dy: 0, snap: 6 },
-    "Portfolio tatuador.html":            { name: "estudio de tatuaje",  v: "bottom", h: "left",   dy: 0 },
-    "Tienda de ropa.html":                { name: "tienda de ropa",      v: "bottom", h: "right",  dy: 0, css: ".colophon{padding-bottom:64px}" }
+    "Portfolio actor.html":               { name: "agencia de artistas", reserve: 60 },
+    "Portfolio bailarín.html":            { name: "bailarín",            reserve: 60, snap: 5 },
+    "Portfolio chef pentágono.html":      { name: "chef",                snap: 5, fixed: true },
+    "Portfolio fotógrafo.html":           { name: "fotógrafa",           snap: 7, fixed: true, top: 34 }, /* su barra inferior ocupa todo el ancho */
+    "Portfolio ilustrador pentágono.html":{ name: "ilustradora",         reserve: 60 },
+    "Portfolio productor.html":           { name: "productora musical",  reserve: 60, snap: 6 },
+    "Portfolio tatuador.html":            { name: "estudio de tatuaje",  reserve: 60, snap: 5, css: ".bottombar .hint{display:none}" },
+    "Tienda de ropa.html":                { name: "tienda de ropa",      showAfter: 220, css: ".colophon{padding-bottom:72px}" },
+    "index.html":                         { menu: true },
+    "":                                   { menu: true }
   };
 
   var file = decodeURIComponent(location.pathname.split("/").pop() || "");
-  var cfg = PAGES[file] || { name: "web", v: "bottom", h: "center", dy: 0 };
+  var cfg = PAGES[file] || { name: "web" };
 
   var css = [
     ".sf-pill,.sf-sheet,.sf-sheet *{box-sizing:border-box;font-family:'Archivo',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}",
-    ".sf-pill{position:fixed;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 12px;",
+    ".sf-pill{position:fixed;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 14px;",
     "border-radius:999px;background:rgba(10,9,8,.78);color:#f3eee3;border:1px solid rgba(243,238,227,.22);",
     "font-size:12px;font-weight:600;letter-spacing:.02em;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.28);",
     "-webkit-tap-highlight-color:transparent;transition:opacity .25s,transform .25s}",
@@ -38,6 +41,7 @@
     "padding-left:8px;border-left:1px solid rgba(243,238,227,.22)}",
     ".sf-pill:focus-visible,.sf-sheet a:focus-visible,.sf-sheet button:focus-visible{outline:2px solid #ff4a3d;outline-offset:3px}",
     ".sf-pill.sf-hide{opacity:0;pointer-events:none;transform:translateY(6px)}",
+    /* en páginas de scroll normal el botón se aparta mientras bajas y vuelve al subir o al parar */
     ".sf-veil{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.55);opacity:0;transition:opacity .2s}",
     ".sf-sheet{position:fixed;left:0;right:0;bottom:0;z-index:2147483002;margin:0 auto;max-width:480px;",
     "background:#0f0e0c;color:#f3eee3;border-radius:18px 18px 0 0;border:1px solid rgba(243,238,227,.14);border-bottom:0;",
@@ -67,27 +71,47 @@
     /* Algunas webs dejan una franja libre abajo para el botón (usan --bottom-padding en su escenario). */
     if (cfg.reserve) document.documentElement.style.setProperty("--bottom-padding", cfg.reserve + "px");
 
-    /* ---------- 1. Botón de vuelta al catálogo ---------- */
+    /* ---------- 1. Botón de vuelta al catálogo (no en el propio menú) ---------- */
+    if (!cfg.menu) {
     var pill = el("a", { class: "sf-pill", href: "./", "aria-label": "Volver al catálogo de webs. Esta es una web de muestra." },
       '<b><span aria-hidden="true">←</span> Catálogo</b><i>Muestra</i>');
-    var gap = "max(12px, env(safe-area-inset-" + cfg.v + ", 0px) + 8px)";
-    pill.style[cfg.v] = "calc(" + gap + " + " + (cfg.dy || 0) + "px)";
-    if (cfg.h === "center") { pill.style.left = "50%"; pill.style.translate = "-50% 0"; }
-    else pill.style[cfg.h] = (12 + (cfg.dx || 0)) + "px";
+    if (cfg.top != null) {
+      pill.style.top = "calc(max(10px, env(safe-area-inset-top, 0px) + 6px) + " + cfg.top + "px)";
+      pill.style.right = "12px";
+    } else {
+      pill.style.bottom = "max(10px, env(safe-area-inset-bottom, 0px) + 6px)";
+      pill.style.left = "50%";
+      pill.style.translate = "-50% 0";
+    }
     document.body.appendChild(pill);
+    if (!cfg.reserve && !cfg.fixed) {
+      var lastY = scrollY, t = 0, early = function () { return cfg.showAfter && scrollY < cfg.showAfter; };
+      if (early()) pill.classList.add("sf-hide");
+      addEventListener("scroll", function () {
+        var y = scrollY, nearEnd = y > document.documentElement.scrollHeight - innerHeight - 120;
+        if (early()) { pill.classList.add("sf-hide"); lastY = y; return; }
+        pill.classList.toggle("sf-hide", y > lastY + 4 && y > 200 && !nearEnd);
+        lastY = y; clearTimeout(t);
+        t = setTimeout(function () { if (!early()) pill.classList.remove("sf-hide"); }, 900);
+      }, { passive: true });
+    }
+
+    }
 
     /* ---------- 2. Hoja de contacto ---------- */
-    var msg = encodeURIComponent("Hola Ariel, he visto la web de muestra de " + cfg.name + " en tu catálogo y quiero una así para mi negocio.");
+    var msg = encodeURIComponent(cfg.menu
+      ? "Hola Ariel, he visto tu catálogo de webs y quiero una para mi negocio."
+      : "Hola Ariel, he visto la web de muestra de " + cfg.name + " en tu catálogo y quiero una así para mi negocio.");
     var wrap = el("div", { class: "sf-wrap", hidden: "" },
       '<div class="sf-veil" data-sf-close></div>' +
       '<div class="sf-sheet" role="dialog" aria-modal="true" aria-labelledby="sf-t">' +
-        '<p class="sf-k">Web de muestra</p>' +
-        '<h3 id="sf-t">¿Quieres una web así?</h3>' +
-        '<p>Este contacto es de ejemplo. La diseño y la monto a medida para tu negocio: cuéntame qué haces y te enseño cómo quedaría.</p>' +
+        '<p class="sf-k">' + (cfg.menu ? 'segfault.studio' : 'Web de muestra') + '</p>' +
+        '<h3 id="sf-t">' + (cfg.menu ? '¿Hablamos de tu web?' : '¿Quieres una web así?') + '</h3>' +
+        '<p>' + (cfg.menu ? 'Diseño y monto webs a medida para negocios. Cuéntame qué haces y te enseño cómo quedaría la tuya.' : 'Este contacto es de ejemplo. La diseño y la monto a medida para tu negocio: cuéntame qué haces y te enseño cómo quedaría.') + '</p>' +
         '<div class="sf-acts">' +
           '<a class="sf-b sf-wa" href="https://wa.me/' + CONTACT.wa + '?text=' + msg + '" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>' +
           '<a class="sf-b sf-ig" href="https://ig.me/m/' + CONTACT.ig + '" target="_blank" rel="noopener">Instagram · @' + CONTACT.ig + '</a>' +
-          '<button type="button" class="sf-b sf-x" data-sf-close>Seguir viendo la web</button>' +
+          '<button type="button" class="sf-b sf-x" data-sf-close>' + (cfg.menu ? 'Seguir viendo webs' : 'Seguir viendo la web') + '</button>' +
         '</div>' +
       '</div>');
     document.body.appendChild(wrap);
@@ -105,6 +129,7 @@
       if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
     }
     wrap.addEventListener("click", function (e) { if (e.target.closest("[data-sf-close]")) close(); });
+    window.sfContact = open;
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !wrap.hidden) close(); });
 
     /* Captura: va antes que cualquier manejador de la página, también para enlaces creados después. */

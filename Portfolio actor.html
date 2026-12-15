@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>Portfolio actor — Leo Aranda</title>
+<title>Escena — Agencia de artistas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -203,7 +203,7 @@
 var ARTISTS = [
   {
     id:"danza", label:"Danza", accent:"#ff5a36",
-    first:"Mara", last:"Vidal", disc:"Bailarina contemporánea", place:"Madrid",
+    first:"Irene", last:"Solís", disc:"Bailarina contemporánea", place:"Madrid",
     tagline:"El cuerpo como primera frase. Todo lo demás llega después.",
     hero:"assets/actor/01-0ed2d4e410.webp", heroAlt:"Bailarina suspendida en un salto bajo un foco en un escenario oscuro",
     works:[
@@ -212,10 +212,10 @@ var ARTISTS = [
       {img:"assets/actor/04-fd7918b2f5.webp", alt:"Bailarina con vestido rojo en pleno giro", title:"Raíz roja", meta:"Solo · 2026"}
     ],
     statement:"Bailo lo que no sé decir",
-    bio:"Formada en clásico y contemporáneo, Mara trabaja entre la escena y el aula: piezas de sala, dúos de contacto y una raíz flamenca que aparece cuando menos se la espera.",
+    bio:"Formada en clásico y contemporáneo, Irene trabaja entre la escena y el aula: piezas de sala, dúos de contacto y una raíz flamenca que aparece cuando menos se la espera.",
     stats:[["9","piezas estrenadas"],["14","ciudades de gira"],["3","compañías"]],
     services:[["Interpretación","escena"],["Coreografía","encargo"],["Talleres","grupos"]],
-    email:"hola@maravidal.dance"
+    email:"hola@irenesolis.dance"
   },
   {
     id:"actor", label:"Actor", accent:"#f5b301",
@@ -251,19 +251,19 @@ var ARTISTS = [
   },
   {
     id:"musica", label:"Música", accent:"#9d8cff",
-    first:"Nico", last:"Ferrer", disc:"Productor musical", place:"Madrid",
+    first:"Teo", last:"Navas", disc:"Productor musical", place:"Madrid",
     tagline:"Canciones que respiran antes de empezar a sonar.",
-    hero:"assets/actor/13-6b27ab125c.webp", heroPos:"78% 50%", heroAlt:"Nico Ferrer trabajando en una mesa de mezclas en su estudio",
+    hero:"assets/actor/13-6b27ab125c.webp", heroPos:"78% 50%", heroAlt:"Teo Navas trabajando en una mesa de mezclas en su estudio",
     works:[
       {img:"assets/actor/14-3f62238885.webp", alt:"Cantante grabando con auriculares ante un micrófono", title:"Voz de cristal", meta:"Sencillo · 2026"},
       {img:"assets/actor/15-1c712e13f9.webp", alt:"Sintetizadores y módulos en un estudio", title:"Máquinas dulces", meta:"EP · 2025"},
       {img:"assets/actor/16-f5d07c6de6.webp", alt:"Directo ante un mar de luces del público", title:"Mar de luces", meta:"Directo · 2025"}
     ],
     statement:"Producir es quitar hasta que suena",
-    bio:"Nico produce, mezcla y prepara directos para artistas que quieren sonar a sí mismos, solo que mejor. Estudio propio en Madrid y oído para la canción antes que para el género.",
+    bio:"Teo produce, mezcla y prepara directos para artistas que quieren sonar a sí mismos, solo que mejor. Estudio propio en Madrid y oído para la canción antes que para el género.",
     stats:[["46","temas producidos"],["12","artistas"],["3","discos"]],
     services:[["Producción","canciones"],["Mezcla","estudio"],["Directo","playback"]],
-    email:"hola@nicoferrer.music"
+    email:"hola@teonavas.music"
   },
   {
     id:"tinta", label:"Tinta", accent:"#ff3d71",
@@ -346,7 +346,7 @@ function render(){
     '<div class="end-spacer"></div>' +
     '<a class="contact" href="mailto:'+a.email+'?subject=Hola%20'+a.first+'">Escribir a '+a.first+'</a>' +
     '<button type="button" class="next" data-next>Siguiente portfolio · '+next.first+' '+next.last+' →</button>' +
-    '<p class="sample">Portfolio de muestra: nombres, obra y contacto de ejemplo.</p>' +
+    '' +
     '<div class="shade"></div>' +
   '</section>';
 
@@ -427,5 +427,6 @@ window.addEventListener("load", function(){
   ARTISTS.forEach(function(a){ var im = new Image(); im.src = a.hero; });
 });
 </script>
+<script src="catalogo.js" defer></script>
 </body>
 </html>

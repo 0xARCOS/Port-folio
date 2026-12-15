@@ -217,7 +217,7 @@
     .rift::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,5,4,.88) 0%,rgba(6,5,4,.62) 38%,rgba(6,5,4,0) 62%)}
     .ask{display:none}
     .dots{display:none}
-    .hint{font-size:11px}
+    .hint{font-size:11px;color:#f3eee3}
   }
 
   /* ---------- Movimiento reducido: sin giros, solo cortes ---------- */
@@ -407,6 +407,28 @@ addEventListener("keydown", function(e){
   if (e.key === "ArrowRight" || e.key === "ArrowDown"){ e.preventDefault(); go(Math.min(N-1, cur+1)); }
   if (e.key === "ArrowLeft" || e.key === "ArrowUp"){ e.preventDefault(); go(Math.max(0, cur-1)); }
 });
+
+/* ratón y trackpad: un gesto = una tarjeta (con encaje CSS un golpe de rueda corto no avanzaba) */
+if (matchMedia("(hover: hover) and (pointer: fine)").matches){
+  document.documentElement.style.scrollSnapType = "none";
+  var wBusy = false, wLast = 0, wUsed = false, wAcc = 0, wT = 0;
+  addEventListener("wheel", function(e){
+    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (document.querySelector(".sf-wrap.sf-open")) return;
+    e.preventDefault();
+    var now = Date.now();
+    if (now - wLast > 320){ wUsed = false; wAcc = 0; }
+    wLast = now;
+    if (wUsed || wBusy) return;
+    wAcc += e.deltaY;
+    if (Math.abs(wAcc) > 30){
+      wUsed = true; wAcc = 0;
+      var cur = Math.round(scrollY / (innerHeight || 1));
+      var nx = Math.max(0, Math.min(N - 1, cur + (e.deltaY > 0 ? 1 : -1)));
+      if (nx !== cur){ wBusy = true; go(nx); clearTimeout(wT); wT = setTimeout(function(){ wBusy = false; }, 650); }
+    }
+  }, {passive:false});
+}
 
 /* deslizar en horizontal también gira el prisma */
 var sx = null, sy = null;

@@ -95,12 +95,12 @@
   .photo::after{content:"";position:absolute;inset:0;
     background:linear-gradient(180deg,transparent 55%,rgba(5,7,12,.55))}
   .photo figcaption{position:absolute;left:14px;bottom:12px;z-index:1;
-    font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.22em;color:var(--ink)}
+    font-family:"JetBrains Mono",monospace;font-size:.6875rem;letter-spacing:.22em;color:var(--ink)}
   figure{margin:0}
 
   .stats{display:flex;gap:20px;margin-top:20px;flex-wrap:nowrap}
   .stats div b{font-family:"Anton",sans-serif;font-weight:400;font-size:1.55rem;display:block;color:var(--amber)}
-  .stats div span{font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+  .stats div span{font-size:.6875rem;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
   .scroll-hint{text-shadow:0 1px 10px rgba(5,7,12,.95);margin-top:22px;font-family:"JetBrains Mono",monospace;font-size:.72rem;
     letter-spacing:.26em;color:var(--dim);text-transform:uppercase;display:flex;gap:10px;align-items:center}
   .scroll-hint .arr{display:inline-block;color:var(--amber);animation:drop 1.8s ease-in-out infinite}
@@ -127,7 +127,7 @@
   .beat .sub{font-family:"JetBrains Mono",monospace;font-size:.74rem;color:var(--dim);margin-top:3px;letter-spacing:.08em}
   .beat .price{text-align:right}
   .beat .price b{font-family:"Anton",sans-serif;font-weight:400;font-size:1.25rem;color:var(--amber);display:block}
-  .beat .price span{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .beat .price span{font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
   .eq{display:none;gap:3px;align-items:flex-end;height:16px;margin-top:5px}
   .beat.playing .eq{display:flex}
   .eq i{width:3px;background:var(--cyan);animation:eq .7s ease-in-out infinite alternate}
@@ -343,7 +343,8 @@
 
 <div class="spacer" aria-hidden="true"></div>
 
-<noscript><style>.stage{position:static}.world{transform:none!important}.station{position:static;transform:none!important;margin:40px auto}.spacer{display:none}.dock,.topbar{display:none}</style></noscript>
+<noscript><style>.stage{position:static}.world{transform:none!important}.station{position:static;transform:none!important;margin:40px auto}.spacer{display:none}.dock,.topbar{display:none}  .seg button,.play{min-height:44px;min-width:44px} /* objetivo táctil mínimo */
+</style></noscript>
 
 <script>
 (function(){

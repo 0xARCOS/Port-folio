@@ -2,7 +2,7 @@
    1. Botón "← Catálogo · Muestra" para volver al menú (posición propia en cada web, sin pisar su HUD).
    2. Todos los botones de contacto de ejemplo (mailto:, tel:, wa.me) abren una hoja que explica
       que es una web de muestra y lleva a Ariel por WhatsApp o Instagram.
-   3. En móvil, Productora y Fotografía encajan siempre en la parada más cercana. */
+   3. Las webs de escenario fijo encajan siempre en la parada más cercana. */
 (function () {
   "use strict";
 
@@ -13,14 +13,15 @@
 
   /* El botón va abajo y centrado (salvo donde no cabe: top = px bajo la cabecera). reserve = px que la web deja libres
      abajo (sus HUD respetan --bottom-padding), así el botón nunca pisa nada.
-     snap = nº de paradas equidistantes en las que encaja el scroll en móvil. */
+     snap = nº de paradas equidistantes en las que encaja el scroll. */
   var PAGES = {
     "Portfolio actor.html":               { name: "agencia de artistas", reserve: 60 },
     "Portfolio bailarín.html":            { name: "bailarín",            reserve: 60, snap: 5 },
     "Portfolio chef pentágono.html":      { name: "chef",                snap: 5, fixed: true },
     "Portfolio fotógrafo.html":           { name: "fotógrafa",           snap: 7, fixed: true, top: 34 }, /* su barra inferior ocupa todo el ancho */
     "Portfolio ilustrador pentágono.html":{ name: "ilustradora",         reserve: 60 },
-    "Portfolio productor.html":           { name: "productora musical",  reserve: 60, snap: 6 },
+    "Portfolio productor.html":           { name: "productora musical",  reserve: 60, snap: 6, topClass: true,
+                                            css: ".topbar .brand{transition:opacity .3s}.sf-top .topbar .brand{opacity:0}" }, /* en portada el nombre ya es el titular */
     "Portfolio tatuador.html":            { name: "estudio de tatuaje",  reserve: 60, snap: 5, css: ".bottombar .hint{display:none}" },
     "Tienda de ropa.html":                { name: "tienda de ropa",      showAfter: 220, css: ".colophon{padding-bottom:72px}" },
     "index.html":                         { menu: true },
@@ -141,8 +142,33 @@
       open();
     }, true);
 
-    /* ---------- 3. Encaje en la parada más cercana (solo móvil) ---------- */
-    if (cfg.snap && matchMedia("(max-width: 760px)").matches) {
+    /* Correos y teléfonos de ejemplo que se ven como texto: también abren la hoja (nadie copia un contacto falso). */
+    var RX = /[\w.+-]+@[\w-]+\.[a-z]{2,}(?:\.[a-z]{2,})?|(?:\+34\s?)?[69]\d(?:\s?\d){7}/gi;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+    while ((n = walker.nextNode())) {
+      if (n.parentElement.closest("a,script,style,.sf-wrap")) continue;
+      RX.lastIndex = 0; if (RX.test(n.nodeValue)) nodes.push(n);
+    }
+    nodes.forEach(function (t) {
+      var frag = document.createDocumentFragment(), s = t.nodeValue, last = 0;
+      s.replace(RX, function (m, i) {
+        frag.appendChild(document.createTextNode(s.slice(last, i)));
+        var a = document.createElement("a");
+        a.href = (m.indexOf("@") > 0 ? "mailto:" : "tel:") + m.replace(/\s/g, "");
+        a.textContent = m; a.style.color = "inherit";
+        frag.appendChild(a); last = i + m.length; return m;
+      });
+      frag.appendChild(document.createTextNode(s.slice(last)));
+      t.parentNode.replaceChild(frag, t);
+    });
+
+    if (cfg.topClass) {
+      var top = function () { document.documentElement.classList.toggle("sf-top", scrollY < innerHeight * 0.3); };
+      addEventListener("scroll", top, { passive: true }); top();
+    }
+
+    /* ---------- 3. Encaje en la parada más cercana (móvil y ordenador) ---------- */
+    if (cfg.snap) {
       var box = el("div", { "aria-hidden": "true" });
       box.style.cssText = "position:absolute;left:0;top:0;width:1px;pointer-events:none;visibility:hidden";
       document.body.appendChild(box);
@@ -156,9 +182,62 @@
         box.innerHTML = out;
       };
       place();
-      document.documentElement.style.scrollSnapType = "y mandatory";
       addEventListener("resize", place);
       addEventListener("load", place);
+
+      var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+      if (!fine) {
+        /* táctil: encaje nativo, lo más fluido en iPhone y Android */
+        document.documentElement.style.scrollSnapType = "y mandatory";
+      } else {
+        /* ratón y trackpad: cada gesto lleva a la parada siguiente o anterior.
+           (Con encaje CSS, un golpe de rueda corto volvía a la misma parada.) */
+        var maxS = function () { return Math.max(0, document.documentElement.scrollHeight - innerHeight); };
+        var stopAt = function (i) { return Math.round(maxS() * i / (cfg.snap - 1)); };
+        var nearest = function () { return Math.round(scrollY / (maxS() || 1) * (cfg.snap - 1)); };
+        var busy = false, target = -1, acc = 0, lastWheel = 0, usedGesture = false, failT = 0;
+        var release = function () { busy = false; target = -1; clearTimeout(failT); };
+        var goStop = function (dir) {
+          var i = Math.max(0, Math.min(cfg.snap - 1, nearest() + dir));
+          if (stopAt(i) === Math.round(scrollY)) return;
+          busy = true; target = stopAt(i);
+          scrollTo({ top: target, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+          clearTimeout(failT); failT = setTimeout(release, 1400);   /* por si el navegador corta la animación */
+        };
+        addEventListener("scroll", function () {
+          if (busy && target >= 0 && Math.abs(scrollY - target) < 2) release();
+        }, { passive: true });
+        /* un gesto (ruedas separadas menos de 320 ms, inercia incluida) = una sola parada */
+        addEventListener("wheel", function (e) {
+          if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;   /* zoom y gestos laterales, intactos */
+          e.preventDefault();
+          var now = Date.now();
+          if (now - lastWheel > 320) { usedGesture = false; acc = 0; }
+          lastWheel = now;
+          if (usedGesture || busy) return;
+          acc += e.deltaY;
+          if (Math.abs(acc) > 30) { usedGesture = true; goStop(acc > 0 ? 1 : -1); acc = 0; }
+        }, { passive: false });
+        addEventListener("keydown", function (e) {
+          if (e.target.closest && e.target.closest("input,textarea,select,[contenteditable]")) return;
+          if (!wrap.hidden) return;
+          var k = e.key, d = 0;
+          if (k === "ArrowDown" || k === "PageDown" || (k === " " && !e.shiftKey && !(e.target.closest && e.target.closest("button,a")))) d = 1;
+          if (k === "ArrowUp" || k === "PageUp" || (k === " " && e.shiftKey)) d = -1;
+          if (k === "Home") { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); return; }
+          if (k === "End") { e.preventDefault(); scrollTo({ top: maxS(), behavior: "smooth" }); return; }
+          if (d) { e.preventDefault(); if (!busy) goStop(d); }
+        });
+        /* si algo deja el scroll a medias (arrastrar la barra), se recoloca al soltar */
+        var settleT = 0;
+        addEventListener("scroll", function () {
+          clearTimeout(settleT);
+          settleT = setTimeout(function () {
+            if (busy) return;
+            var i = nearest(); if (Math.abs(scrollY - stopAt(i)) > 4) { busy = true; target = stopAt(i); scrollTo({ top: target, behavior: "smooth" }); clearTimeout(failT); failT = setTimeout(release, 1400); }
+          }, 260);
+        }, { passive: true });
+      }
     }
   }
 

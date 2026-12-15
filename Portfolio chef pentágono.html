@@ -230,6 +230,7 @@
   body.flat .hint, body.flat .contact-lines { font-size: 17px; }
   body.flat .btn { font-size: 17px; padding: 20px; }
   body.flat .line > span { transform: none; }
+  #hudHint{display:none} /* la portada ya dice «Desliza y salta de punta en punta» */
 </style>
 </head>
 <body>
@@ -433,7 +434,7 @@
     var cx = lerp(verts[seg].x, verts[seg + 1].x, u) * pull;
     var cy = lerp(verts[seg].y, verts[seg + 1].y, u) * pull;
 
-    var fit = Math.min(vw * 0.94 / 640, vh * 0.94 / 1240);
+    var fit = Math.min(vw * 0.94 / 640, (vh - 72) * 0.94 / 1240); /* hueco inferior para el botón de catálogo */
     var scale = fit * (1 - 0.56 * Math.pow(arc, 1.15));   /* pull back inside */
     var rot = -(seg + u) * 72;                            /* turn to the next tip */
     var tilt = 9 * arc;                                   /* 3D tumble mid-jump */

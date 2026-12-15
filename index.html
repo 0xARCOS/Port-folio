@@ -22,7 +22,9 @@
 <title>segfault.studio — Webs a medida para tu negocio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Marcellus&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&text=Adri%C3%A1nSoler&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&text=NoraQuint&display=swap" rel="stylesheet" />
 <link rel="preload" as="image" href="menu/tatuador.webp" />
 <link rel="preload" as="image" href="menu/bg-tatuador.webp" />
 <style>
@@ -95,11 +97,11 @@
   .face .shape svg{width:100%;height:100%;display:block;overflow:visible}
   .face .shape :is(polygon,rect){fill:color-mix(in srgb, var(--fink) 6%, transparent);stroke:var(--fink);stroke-opacity:.6;stroke-width:1.6;vector-effect:non-scaling-stroke}
   .face .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:16px 16px 18px}
-  .face .meta{display:flex;justify-content:space-between;gap:8px;font-size:10.5px}
+  .face .meta{display:flex;justify-content:space-between;gap:8px;font-size:11px}
   .face .meta .num{color:var(--facc);font-weight:500}
   .face .meta span{padding:3px 6px;background:color-mix(in srgb, var(--fbg) 82%, transparent)}
   .face .spacer{flex:1}
-  .face .niche{font-size:10.5px;color:var(--facc);margin-bottom:8px;font-weight:500}
+  .face .niche{font-size:11px;color:var(--facc);margin-bottom:8px;font-weight:500}
   .face h2{font-weight:400;line-height:.9;text-transform:uppercase;font-size:clamp(40px,12.5vw,74px);word-break:break-word}
   .face p.tag{margin-top:10px;font-size:14px;line-height:1.38;max-width:28ch;opacity:.86}
   .face .enter{
@@ -133,7 +135,7 @@
   .bottom{
     position:fixed;left:0;right:0;bottom:0;z-index:20;
     display:flex;align-items:center;justify-content:space-between;gap:12px;
-    padding:8px 16px calc(14px + var(--bp));font-size:10.5px;
+    padding:8px 16px calc(14px + var(--bp));font-size:11px;
   }
   .bottom .now{display:flex;flex-direction:column;gap:3px;min-width:0}
   .bottom .now b{font-weight:500;color:var(--accent)}
@@ -165,9 +167,9 @@
   .index li .n{font-family:var(--mono);font-size:11px;color:var(--c)}
   .index li img{width:54px;height:54px;object-fit:cover;clip-path:var(--clip)}
   .index li b{display:block;font-size:16px;font-weight:600}
-  .index li small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-top:3px}
+  .index li small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-top:3px}
   .index li i{width:10px;height:10px;background:var(--c);display:block}
-  .index .foot{margin-top:auto;padding-top:22px;font-size:10.5px;opacity:.6}
+  .index .foot{margin-top:auto;padding-top:22px;font-size:11px;opacity:.6}
 
   /* ---------- Capa de landing: marca, petición y progreso (chips oscuros: se leen sobre cualquier universo) ---------- */
   .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;
@@ -189,6 +191,34 @@
   .hint{font-size:11px;letter-spacing:.12em;text-transform:uppercase;transition:opacity .4s}
   .hint svg{width:16px;height:12px}
   .hint.gone{opacity:0;pointer-events:none}
+
+  /* ---------- Ordenador: presentación a la izquierda, prisma a la derecha ---------- */
+  .pitch{display:none}
+  @media (min-width:1180px){
+    .pitch{display:flex;flex-direction:column;justify-content:center;gap:22px;position:fixed;z-index:15;left:0;top:0;bottom:0;
+      width:min(40vw,580px);padding:96px 0 64px clamp(36px,4.5vw,88px);color:#f3eee3;pointer-events:none}
+    .pitch > *{pointer-events:auto}
+    .pitch .k{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,238,227,.7)}
+    .pitch h2{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(40px,4vw,84px);line-height:.92;letter-spacing:.005em}
+    .pitch h2 span{color:transparent;-webkit-text-stroke:1.5px #f3eee3}
+    .pitch p{font-size:17px;line-height:1.55;max-width:40ch;color:rgba(243,238,227,.8)}
+    .pitch ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 22px;max-width:480px;border-top:1px solid rgba(243,238,227,.16);padding-top:10px}
+    .pitch ol button{display:flex;align-items:baseline;gap:10px;width:100%;min-height:40px;text-align:left;color:rgba(243,238,227,.66);
+      font-size:15px;border-bottom:1px solid rgba(243,238,227,.1);transition:color .2s}
+    .pitch ol button i{font-style:normal;font-family:var(--mono);font-size:11px;color:rgba(243,238,227,.45)}
+    .pitch ol button:hover,.pitch ol button[aria-current="true"]{color:#fff}
+    .pitch ol button[aria-current="true"] i{color:var(--hot,#ff4a3d)}
+    .pitch .acts{display:flex;gap:12px;align-items:center}
+    .pitch .acts button{min-height:50px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15px;background:#f3eee3;color:#0a0908}
+    .pitch .acts small{font-family:var(--mono);font-size:12px;color:rgba(243,238,227,.6)}
+    :root{--fw:min(27vw,380px)}
+    .prism-wrap{left:70%}
+    .pitch ol{max-width:min(480px,34vw)}
+    .rift::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,5,4,.88) 0%,rgba(6,5,4,.62) 38%,rgba(6,5,4,0) 62%)}
+    .ask{display:none}
+    .dots{display:none}
+    .hint{font-size:11px}
+  }
 
   /* ---------- Movimiento reducido: sin giros, solo cortes ---------- */
   @media (prefers-reduced-motion: reduce){
@@ -218,8 +248,16 @@
   <div class="prism-wrap"><div class="prism" id="prism"></div></div>
 </main>
 
+<section class="pitch" aria-labelledby="pitch-t">
+  <p class="k">Webs a medida · Madrid</p>
+  <h2 id="pitch-t">Webs que tu cliente <span>recuerda</span></h2>
+  <p>Diseño y monto webs a medida para negocios: rápidas en el móvil, con reservas y contacto directo. Estas son 8 muestras; elige un nicho y entra a verla.</p>
+  <ol id="pitchList"></ol>
+  <div class="acts"><button type="button" id="ask2">Pedir la mía</button><small>Respondo por WhatsApp o Instagram</small></div>
+</section>
+
 <div class="hud-bot">
-  <span class="chip hint" id="hint" aria-hidden="true">Desliza · 8 webs de muestra <svg viewBox="0 0 16 12"><path d="M8 0v10M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+  <span class="chip hint" id="hint" aria-hidden="true"><span id="hintTxt">Desliza · 8 webs de muestra</span> <svg viewBox="0 0 16 12"><path d="M8 0v10M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
   <nav class="chip dots" id="dots" aria-label="Webs del catálogo"></nav>
 </div>
 
@@ -281,7 +319,7 @@ U.forEach(function(u, k){
   a.style.cssText = "--fbg:"+u.bg+";--fink:"+u.ink+";--facc:"+u.acc+";--fcta:"+u.cta;
   a.setAttribute("aria-label", "Ver la web de muestra: " + u.plain);
   a.innerHTML =
-    '<img class="hero" src="'+u.img+'" alt="" '+(k > 1 ? 'loading="lazy"' : '')+' decoding="async">' +
+    '<img class="hero" src="'+u.img+'" alt="" '+(k > 1 ? 'fetchpriority="low"' : 'fetchpriority="high"')+' decoding="async">' +
     '<div class="veil"></div><div class="wedge"></div>' +
     '<div class="shape" aria-hidden="true">'+SHAPES[u.shape]+'</div>' +
     '<div class="in">' +
@@ -296,6 +334,8 @@ U.forEach(function(u, k){
     if (Math.round(pos) % N !== k){ e.preventDefault(); go(k); }
   });
   prism.appendChild(a); faces.push(a);
+  /* decodificar ya: al girar, ninguna portada aparece en blanco mientras se pinta */
+  var im = a.querySelector("img.hero"); if (im.decode) im.decode().catch(function(){});
   var stop = document.createElement("div"); track.appendChild(stop);
 });
 
@@ -395,6 +435,7 @@ function hud(){
   var c = Math.round(pos);
   if (c === cur0) return; cur0 = c;
   dots.forEach(function(d, k){ d.setAttribute("aria-current", k === c ? "true" : "false"); });
+  if (window.pitchBtns) pitchBtns.forEach(function(b, k){ b.setAttribute("aria-current", k === c ? "true" : "false"); });
 }
 var seen = false; try { seen = sessionStorage.getItem("sf-swiped") === "1"; } catch(e) {}
 var bot = document.querySelector(".hud-bot");
@@ -404,6 +445,19 @@ addEventListener("scroll", function(){
   if (!seen && scrollY > 40){ seen = true; swiped(); try { sessionStorage.setItem("sf-swiped", "1"); } catch(e) {} }
 }, {passive:true});
 document.getElementById("ask").addEventListener("click", function(){ if (window.sfContact) window.sfContact(); });
+document.getElementById("ask2").addEventListener("click", function(){ if (window.sfContact) window.sfContact(); });
+/* lista de nichos (ordenador): salta a cada web; con la flecha del teclado también se gira */
+var pitchList = document.getElementById("pitchList"), pitchBtns = [];
+U.forEach(function(u, k){
+  var li = document.createElement("li"), b = document.createElement("button");
+  b.type = "button"; b.innerHTML = "<i>" + pad(k + 1) + "</i>";
+  b.appendChild(document.createTextNode(u.niche));
+  b.style.setProperty("--hot", u.acc);
+  b.addEventListener("click", function(){ go(k); });
+  li.appendChild(b); pitchList.appendChild(li); pitchBtns.push(b);
+});
+if (matchMedia("(hover: hover) and (pointer: fine)").matches)
+  document.getElementById("hintTxt").textContent = "Rueda del ratón o ← → · 8 webs de muestra";
 
 readScroll(); pos = target; ticking = true; render(); hud();
 </script>

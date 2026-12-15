@@ -207,7 +207,8 @@
   .contact .small{margin-top:1.2rem; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:rgba(242,237,230,.5)}
 
   @media (min-width:760px){
-    .hero-photo{height:min(58dvh, 600px)}
+    .hero-photo{height:min(36dvh, 460px)}
+    .hero-text h1{font-size:min(clamp(3.4rem, 17vw, 8.5rem), 13vh)} /* en pantallas apaisadas la portada cabe entera */
     .obras-photo{height:min(40dvh, 420px)}
     .tecnica-photo{height:min(38dvh, 400px)}
     .minimap{width:84px; height:76px; left:1.6rem}
@@ -227,6 +228,7 @@
   .curtain .half{display:none}
   .contact{position:static; opacity:1; background:var(--curtain)}
   .line>span{transform:none} .photo.reveal{clip-path:none}
+  .chip{min-height:44px} /* objetivo táctil mínimo */
 </style></noscript>
 </head>
 <body>

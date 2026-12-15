@@ -123,7 +123,7 @@
   h1.name .surname{display:block;color:transparent;-webkit-text-stroke:2px var(--paper)}
   .cover-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:16px}
   .tagline{margin:0;font-size:16px;line-height:1.4;font-weight:500;max-width:24ch}
-  .cue{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:10px;color:var(--paper);flex:none}
+  .cue{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11px;color:var(--paper);flex:none}
   .cue svg{width:26px;height:24px;animation:tip 2.2s ease-in-out infinite;transform-origin:50% 78%}
   .cue polygon{fill:none;stroke:var(--accent);stroke-width:2.4}
   @keyframes tip{0%,100%{transform:rotate(0)}45%{transform:rotate(118deg)}60%{transform:rotate(120deg)}}
@@ -148,7 +148,7 @@
     padding:30px 14px 24px;background:linear-gradient(180deg,transparent,rgba(8,7,6,.88));text-shadow:0 1px 8px rgba(0,0,0,.6);
   }
   .work .w-title{display:block;font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(19px,5.4vw,30px);line-height:1}
-  .work .w-meta{display:block;margin-top:5px;font-size:10px;color:var(--accent)}
+  .work .w-meta{display:block;margin-top:5px;font-size:11px;color:var(--accent)}
 
   /* ---------- Cara · Trayectoria y contacto ---------- */
   .face-end{background:var(--accent);color:var(--ink);padding:22px 18px 30px;display:flex;flex-direction:column}
@@ -161,14 +161,14 @@
   .bio{margin:14px 0 0;font-size:15px;line-height:1.5;font-weight:500;max-width:46ch}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;border-top:2px solid var(--ink);padding-top:14px}
   .stats b{display:block;font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(28px,8vw,44px);line-height:1}
-  .stats span{display:block;margin-top:4px;font-size:10px}
+  .stats span{display:block;margin-top:4px;font-size:11px}
   .services{margin:18px 0 0;padding:0;list-style:none}
   .services li{
     display:flex;justify-content:space-between;align-items:baseline;gap:12px;
     padding:10px 0;border-top:1px solid rgba(20,17,12,.4);
     font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(17px,4.8vw,24px);
   }
-  .services li .mono{font-size:10px}
+  .services li .mono{font-size:11px}
   .end-spacer{flex:0 1 32px;min-height:14px}
   .contact{
     display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;
@@ -197,6 +197,7 @@
   @media (prefers-reduced-motion:reduce){
     .cue svg{animation:none}
   }
+  .switcher button{min-height:44px} /* objetivo táctil mínimo */
 </style>
 </head>
 <body>

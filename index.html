@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Marcellus&display=swap" rel="stylesheet" />
 <link rel="preload" as="image" href="menu/actor.webp" />
+<link rel="preload" as="image" href="menu/bg-actor.webp" />
 <style>
   :root{
     --bg:#0a0908; --ink:#f3eee3; --accent:#f5b301;
@@ -42,21 +43,16 @@
   /* ---------- Escenario fijo: dos universos se cortan en diagonal ---------- */
   .stage{position:fixed;inset:0;overflow:hidden;perspective:1300px;perspective-origin:50% 46%}
   .rift{position:absolute;inset:0}
-  .rift .world{position:absolute;inset:-4%;background:var(--wbg,#0a0908)}
-  .rift .world img{
-    width:100%;height:100%;object-fit:cover;
-    filter:blur(14px) saturate(1.15) brightness(.42);transform:scale(1.08);
-  }
-  .rift .world.light img{filter:blur(14px) saturate(1.1) brightness(.92) contrast(.9);opacity:.55}
+  .rift .world{position:absolute;inset:-4%;background:var(--wbg,#0a0908);will-change:clip-path}
+  .rift .world img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
   .rift .seam{
     position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(var(--seam-angle,104deg), transparent calc(var(--seam,0%) - 1px), var(--accent) var(--seam,0%), transparent calc(var(--seam,0%) + 2px));
-    opacity:var(--seam-o,0);mix-blend-mode:screen;
+    background:linear-gradient(var(--seam-angle,104deg), transparent calc(var(--seam,0%) - 1px), currentColor var(--seam,0%), transparent calc(var(--seam,0%) + 2px));
+    opacity:var(--seam-o,0);
   }
   .grain{
-    position:absolute;inset:-50%;pointer-events:none;opacity:.13;mix-blend-mode:overlay;
+    position:absolute;inset:0;pointer-events:none;opacity:.07;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation:grain 1.2s steps(4) infinite;
   }
   @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
   .vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 45%, transparent 40%, rgba(0,0,0,.6) 100%)}
@@ -67,13 +63,13 @@
     width:var(--fw);height:var(--fh);translate:-50% -50%;
     transform-style:preserve-3d;
   }
-  .prism{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+  .prism{position:absolute;inset:0;transform-style:preserve-3d}
   .face{
     position:absolute;inset:0;display:block;overflow:hidden;
     background:var(--fbg);color:var(--fink);
     backface-visibility:hidden;-webkit-backface-visibility:hidden;
     border:1px solid color-mix(in srgb, var(--fink) 22%, transparent);
-    box-shadow:0 30px 80px rgba(0,0,0,.55);
+    box-shadow:0 18px 40px rgba(0,0,0,.5);will-change:transform,opacity;
   }
   .face img.hero{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
@@ -91,7 +87,7 @@
   .face .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:16px 16px 18px}
   .face .meta{display:flex;justify-content:space-between;gap:8px;font-size:10.5px}
   .face .meta .num{color:var(--facc);font-weight:500}
-  .face .meta span{padding:3px 6px;background:color-mix(in srgb, var(--fbg) 72%, transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .face .meta span{padding:3px 6px;background:color-mix(in srgb, var(--fbg) 82%, transparent)}
   .face .spacer{flex:1}
   .face .niche{font-size:10.5px;color:var(--facc);margin-bottom:8px;font-weight:500}
   .face h2{font-weight:400;line-height:.9;text-transform:uppercase;font-size:clamp(40px,12.5vw,74px);word-break:break-word}
@@ -277,7 +273,7 @@ function setWorld(el, u){
   if (el._u === u) return; el._u = u;
   el.className = "world" + (u.light ? " light" : "");
   el.style.setProperty("--wbg", u.bg);
-  el.firstChild.src = u.img;
+  el.firstChild.src = u.img.replace("menu/", "menu/bg-");
 }
 
 function render(){
@@ -288,15 +284,17 @@ function render(){
   if (i >= N - 1){ i = N - 1; j = N - 1; f = 0; }
   var A = U[i], B = U[j];
 
-  /* el prisma */
-  prism.style.transform = "translateZ(calc(var(--r) * -1)) rotateY(" + (reduce ? -Math.round(pos) * STEP : -pos * STEP) + "deg)";
+  /* el prisma: cada cara gira sobre el eje del octógono; la del frente queda sin transformar,
+     así el toque siempre la encuentra (un giro de 90° anidado la hacía intocable) */
   faces.forEach(function(el, k){
-    var d = k - pos;
-    if (reduce) d = k - Math.round(pos);
+    var d = reduce ? k - Math.round(pos) : k - pos;
     var vis = Math.abs(d) < 1.6;
-    el.style.transform = "rotateY(" + (k * STEP) + "deg) translateZ(var(--r))";
-    el.style.opacity = reduce ? (d === 0 ? 1 : 0) : Math.max(0, 1 - Math.abs(d) * 0.55);
-    el.style.visibility = vis ? "visible" : "hidden";
+    if (!vis){ if (el._v !== 0){ el.style.visibility = "hidden"; el._v = 0; } return; }
+    el._v = 1;
+    el.style.visibility = "visible";
+    el.style.transform = Math.abs(d) < 0.0005 ? "none" :
+      "translateZ(calc(var(--r) * -1)) rotateY(" + (d * STEP).toFixed(3) + "deg) translateZ(var(--r))";
+    el.style.opacity = reduce ? (d === 0 ? 1 : 0) : Math.max(0, 1 - Math.abs(d) * 0.55).toFixed(3);
     el.style.setProperty("--d", d.toFixed(3));
     el.tabIndex = Math.round(pos) === k ? 0 : -1;
   });
@@ -310,10 +308,7 @@ function render(){
   seam.style.setProperty("--seam", (x - 11) + "%");
   seam.style.setProperty("--seam-o", (e > 0.02 && e < 0.98) ? 1 : 0);
 
-  root.style.setProperty("--bg", mix(A.bg, B.bg, e));
-  root.style.setProperty("--ink", mix(A.ink, B.ink, e));
-  root.style.setProperty("--accent", mix(A.acc, B.acc, e));
-  document.body.style.background = mix(A.bg, B.bg, e);
+  seam.style.color = mix(A.acc, B.acc, e);
 
 
   if (pos !== target) requestAnimationFrame(render); else ticking = false;

@@ -190,7 +190,7 @@
         <p class="lede">La ciudad antes de dormir: tejados, balcones y un gato que conoce el camino. <strong>Portadas que se reconocen desde la otra acera.</strong></p>
         <ul class="tags" style="justify-content:flex-end;margin-top:16px"><li>Portadas</li><li>Doble página</li><li>Viñeta de prensa</li></ul>
       </div>
-      <figure><div class="penta"><img loading="lazy" decoding="async" id="editorialImg" src="assets/ilustrador/02-587e46f592.webp" alt="Ilustración editorial de tejados de Madrid al anochecer bajo una luna azul enorme, con un gato negro caminando por la cumbrera"></div></figure>
+      <figure><div class="penta"><img fetchpriority="low" decoding="async" id="editorialImg" data-src="assets/ilustrador/02-587e46f592.webp" alt="Ilustración editorial de tejados de Madrid al anochecer bajo una luna azul enorme, con un gato negro caminando por la cumbrera"></div></figure>
       <div class="row" style="width:100%">
         <p class="caption" id="inkCaption">Tinta de hoy: cobalto.</p>
         <button type="button" id="inkBtn">Cambiar la tinta</button>
@@ -206,7 +206,7 @@
         <h2>Álbum</h2>
         <p class="lede">Historias para mirar despacio, con una linterna encendida y un zorro que sabe esperar. <strong>Cada doble página, un pequeño bosque.</strong></p>
       </div>
-      <figure><div class="penta"><img loading="lazy" decoding="async" id="albumImg" src="assets/ilustrador/03-4088b7a68f.webp" alt="Ilustración de álbum infantil: una niña con chubasquero amarillo y una linterna camina por un bosque nocturno junto a un zorro"></div></figure>
+      <figure><div class="penta"><img fetchpriority="low" decoding="async" id="albumImg" data-src="assets/ilustrador/03-4088b7a68f.webp" alt="Ilustración de álbum infantil: una niña con chubasquero amarillo y una linterna camina por un bosque nocturno junto a un zorro"></div></figure>
       <div class="row" style="width:100%">
         <p class="caption" id="lampCaption">La linterna está encendida. El zorro no tiene prisa.</p>
         <button type="button" id="lampBtn" aria-pressed="false">Apagar la linterna</button>
@@ -223,7 +223,7 @@
         <p class="lede">Dibujos que se quedan en la calle: manos que se abren como flores y un sol que sale para todo el barrio. <strong>Color que aguanta la lluvia y la mirada.</strong></p>
         <ul class="tags" style="margin-top:16px"><li>Cartel</li><li>Mural</li><li>Fiestas del barrio</li></ul>
       </div>
-      <figure><div class="penta"><img loading="lazy" decoding="async" id="paredImg" src="assets/ilustrador/04-c4af413752.webp" alt="Cartel ilustrado de dos manos gigantes, una morada y otra turquesa, de las que brotan flores rojas y amarillas bajo un sol"></div></figure>
+      <figure><div class="penta"><img fetchpriority="low" decoding="async" id="paredImg" data-src="assets/ilustrador/04-c4af413752.webp" alt="Cartel ilustrado de dos manos gigantes, una morada y otra turquesa, de las que brotan flores rojas y amarillas bajo un sol"></div></figure>
       <div class="row" style="width:100%">
         <p class="caption" id="muralCaption">Estás a unos pasos del mural.</p>
         <button type="button" id="muralBtn" aria-pressed="false">Acercarse al mural</button>
@@ -408,6 +408,10 @@
     window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
   });
 })();
+</script>
+<script>
+/* La portada pinta primero: las otras tres ilustraciones empiezan a bajar cuando ya está en pantalla. */
+addEventListener("load", function(){ document.querySelectorAll("img[data-src]").forEach(function(i){ i.src = i.dataset.src; }); });
 </script>
 <script src="catalogo.js" defer></script>
 </body>
